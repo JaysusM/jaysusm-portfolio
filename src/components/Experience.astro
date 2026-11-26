@@ -1,0 +1,259 @@
+---
+import info from "../information.json";
+---
+
+<section id="experience" class="section">
+  <div class="wrap">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="exp-list">
+      {info.experience.map((company) => {
+        const hasMultipleRoles = company.roles.length > 1;
+        const [dateRange, duration] = company.period.split(" · ");
+        return (
+          <article class="exp-company">
+            <div class="exp-org">
+              <img
+                src={company.image}
+                alt={`${company.company} logo`}
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>{company.company}</h3>
+                <p class="exp-org__meta">{dateRange}</p>
+                {duration && <p class="exp-org__duration">{duration}</p>}
+                <p class="exp-org__loc">{company.location}</p>
+              </div>
+            </div>
+
+            <div
+              class:list={[
+                "exp-roles",
+                { "exp-roles--nested": hasMultipleRoles },
+              ]}
+            >
+              {company.roles.map((role) => (
+                <div
+                  class:list={[
+                    "exp-role",
+                    {
+                      "exp-role--nested": hasMultipleRoles,
+                      "exp-role--current": role.current,
+                    },
+                  ]}
+                >
+                  <div class="exp-role__head">
+                    <h4>{role.title}</h4>
+                    <span>{role.period}</span>
+                  </div>
+                  <p class="exp-role__desc" set:html={role.description} />
+                  <div class="exp-role__tech">
+                    {role.tech.map((item) => (
+                      <span class="chip">{item}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+        );
+      })}
+
+      <article class="exp-company exp-education">
+        <div class="exp-org exp-org--text">
+          <div>
+            <h3>Education</h3>
+            <p class="exp-org__meta">{info.education.period}</p>
+            <p class="exp-org__loc">{info.education.location}</p>
+          </div>
+        </div>
+        <div class="exp-role">
+          <div class="exp-role__head">
+            <h4>{info.education.institution}</h4>
+            <span>{info.education.period}</span>
+          </div>
+          <p class="exp-role__desc">{info.education.degree}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exp-company {
+    display: grid;
+    grid-template-columns: 275px 1fr;
+    gap: clamp(24px, 4vw, 44px);
+    padding-block: 36px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .exp-company:first-child {
+    padding-top: 4px;
+  }
+
+  .exp-company:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .exp-org {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .exp-org img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--rule-strong);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+
+  .exp-org h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .exp-org__meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    margin: 5px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exp-org__duration {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--bronze);
+    margin: 2px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exp-org__loc {
+    font-size: 13.5px;
+    color: var(--ink-3);
+    margin: 4px 0 0;
+  }
+
+  .exp-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .exp-roles--nested {
+    gap: 0;
+  }
+
+  .exp-role--nested {
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .exp-role--nested:not(:last-child) {
+    padding-bottom: 32px;
+  }
+
+  .exp-role--nested:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 16px;
+    bottom: -9px;
+    width: 1px;
+    background: var(--rule-strong);
+  }
+
+  .exp-role--nested::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rule-strong);
+    z-index: 1;
+  }
+
+  .exp-role--current::before {
+    background: var(--pine);
+  }
+
+  .exp-role__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .exp-role__head h4 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .exp-role__head span {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--pine);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exp-role__desc {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    line-height: 1.66;
+    color: var(--ink-2);
+    max-width: 68ch;
+  }
+
+  .exp-role__desc :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .exp-role__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .exp-education .exp-role__desc {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 900px) {
+    .exp-company {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-block: 28px;
+    }
+
+    .exp-role--nested {
+      padding-left: 16px;
+    }
+  }
+</style>

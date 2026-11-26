@@ -1,0 +1,60 @@
+---
+import info from "../information.json";
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p class="site-footer__id">
+      <strong>{info.name}</strong> · {info.role} · {info.location}
+    </p>
+    <div class="site-footer__links">
+      <a href={info.cvUrl} target="_blank" rel="noreferrer">CV (PDF) ↗</a>
+      <a href={`mailto:${info.email}`}>{info.email}</a>
+      <a href={info.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href={info.socials.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    padding-block: 36px 44px;
+    font-size: 14.5px;
+    color: var(--ink-3);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  .site-footer__id {
+    margin: 0;
+  }
+
+  .site-footer__id strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .site-footer__links a {
+    transition: color 160ms ease;
+  }
+
+  .site-footer__links a:hover {
+    color: var(--pine);
+    text-decoration: underline;
+  }
+</style>

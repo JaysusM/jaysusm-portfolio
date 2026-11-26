@@ -1,0 +1,336 @@
+---
+import info from "../information.json";
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a href="#overview" class="brand">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span>{info.name}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="#overview">Overview</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      {info.showProjects && <a href="#projects">Projects</a>}
+      <a href={info.cvUrl} target="_blank" rel="noreferrer" class="nav-cv">
+        <span>CV</span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>
+      </a>
+      <a href={`mailto:${info.email}`} class="nav-email">Email</a>
+    </nav>
+
+    <div class="mobile-actions">
+      <a href={info.cvUrl} target="_blank" rel="noreferrer" class="mobile-cv-pill">CV</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="mobile-menu-toggle"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <svg
+          class="menu-icon menu-icon--open"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="7" y2="7"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="17" y2="17"></line>
+        </svg>
+        <svg
+          class="menu-icon menu-icon--close"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" x2="6" y1="6" y2="18"></line>
+          <line x1="6" x2="18" y1="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+    <div class="wrap mobile-drawer__inner">
+      <div class="mobile-drawer__links">
+        <a href="#overview">Overview</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        {info.showProjects && <a href="#projects">Projects</a>}
+      </div>
+      <div class="mobile-drawer__meta">
+        <a href={info.cvUrl} target="_blank" rel="noreferrer" class="drawer-action drawer-action--primary">
+          <span>Download CV (PDF)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href={`mailto:${info.email}`} class="drawer-action">
+          <span>{info.email}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <div class="mobile-drawer__socials">
+          <a href={info.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href={info.socials.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const drawer = document.getElementById("mobile-menu");
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !drawer) return;
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    toggleBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    drawer.hidden = !open;
+  }
+
+  toggleBtn?.addEventListener("click", () => {
+    const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+  });
+
+  drawer?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggleBtn?.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246, 245, 241, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .site-header__inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .brand__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--pine);
+    flex-shrink: 0;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .desktop-nav a {
+    transition: color 160ms ease;
+  }
+
+  .desktop-nav a:hover {
+    color: var(--pine);
+  }
+
+  .nav-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--pine-soft);
+    color: var(--pine);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .nav-cv:hover {
+    background: var(--pine);
+    color: #ffffff;
+  }
+
+  .nav-email {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 5px;
+  }
+
+  .nav-email:hover {
+    text-decoration-color: var(--pine);
+  }
+
+  .mobile-actions {
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-cv-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--pine-soft);
+    color: var(--pine);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .menu-icon--close {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon--open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon--close {
+    display: block;
+  }
+
+  .mobile-drawer {
+    border-top: 1px solid var(--rule);
+    background: var(--bg);
+  }
+
+  .mobile-drawer__inner {
+    padding-block: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mobile-drawer__links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-drawer__links a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .mobile-drawer__links a:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-drawer__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .drawer-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .drawer-action--primary {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #ffffff;
+  }
+
+  .mobile-drawer__socials {
+    display: flex;
+    gap: 20px;
+    padding-top: 6px;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--pine);
+  }
+
+  @media (max-width: 820px) {
+    .desktop-nav {
+      display: none;
+    }
+
+    .mobile-actions {
+      display: flex;
+    }
+  }
+</style>

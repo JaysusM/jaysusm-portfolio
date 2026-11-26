@@ -1,0 +1,442 @@
+---
+import info from "../information.json";
+---
+
+<section id="overview" class="hero">
+  <div class="wrap hero__spread">
+    <aside class="photo-col" aria-label="Personal details">
+      <div class="photo-frame">
+        <img
+          src={info.avatar}
+          alt={`Portrait of ${info.name}`}
+          width="460"
+          height="460"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <dl class="facts">
+        <div class="fact-row">
+          <dt>ROLE</dt>
+          <dd>{info.role}</dd>
+        </div>
+        <div class="fact-row">
+          <dt>COMPANY</dt>
+          <dd>{info.company}</dd>
+        </div>
+        <div class="fact-row">
+          <dt>LOCATION</dt>
+          <dd>{info.location}</dd>
+        </div>
+        <div class="fact-row">
+          <dt>EMAIL</dt>
+          <dd>
+            <a href={`mailto:${info.email}`}>{info.email}</a>
+          </dd>
+        </div>
+        <div class="fact-row">
+          <dt>LINKEDIN</dt>
+          <dd>
+            <a href={info.socials.linkedin} target="_blank" rel="noreferrer">
+              {info.socials.linkedinLabel} ↗
+            </a>
+          </dd>
+        </div>
+        <div class="fact-row">
+          <dt>GITHUB</dt>
+          <dd>
+            <a href={info.socials.github} target="_blank" rel="noreferrer">
+              {info.socials.githubLabel} ↗
+            </a>
+          </dd>
+        </div>
+        <div class="fact-row">
+          <dt>CV</dt>
+          <dd>
+            <a href={info.cvUrl} target="_blank" rel="noreferrer">
+              Curriculum Vitae (PDF) ↗
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+
+    <div class="identity-col">
+      <div class="identity-head">
+        <div class="mobile-portrait-thumb">
+          <img
+            src={info.avatar}
+            alt={`Portrait of ${info.name}`}
+            width="120"
+            height="120"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div>
+          <h1 class="hero-name">{info.name}</h1>
+          <p class="hero-role">
+            <span>{info.role}</span><span class="hero-role__sep" aria-hidden="true"> · </span><span
+              class="hero-role__loc">{info.location}</span
+            >
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-bio">
+        {
+          info.bio.map((paragraph, index) => (
+            <p class:list={["hero-bio__p", { "hero-bio__p--lead": index === 0 }]} set:html={paragraph} />
+          ))
+        }
+      </div>
+
+      <div class="hero-links">
+        <a
+          href={info.cvUrl}
+          target="_blank"
+          rel="noreferrer"
+          class="action-btn action-btn--pine"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" x2="12" y1="15" y2="3"></line>
+          </svg>
+          <span>Curriculum Vitae</span>
+        </a>
+        <a href={`mailto:${info.email}`} class="action-btn action-btn--outline">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>{info.email}</span>
+        </a>
+      </div>
+
+      <div class="principles">
+        {
+          info.principles.map((item) => (
+            <div class="principle">
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(36px, 5.5vw, 68px) clamp(52px, 6.5vw, 76px);
+    scroll-margin-top: 72px;
+  }
+
+  .hero__spread {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: clamp(32px, 5vw, 60px);
+    align-items: start;
+  }
+
+  .photo-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .photo-frame {
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.65;
+    background: var(--surface-subtle);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+  }
+
+  .facts {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+  }
+
+  .fact-row dt {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    flex-shrink: 0;
+  }
+
+  .fact-row dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .fact-row a {
+    transition: color 160ms ease;
+  }
+
+  .fact-row a:hover {
+    color: var(--pine);
+    text-decoration: underline;
+  }
+
+  .identity-col {
+    padding-top: 4px;
+  }
+
+  .mobile-portrait-thumb {
+    display: none;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5.8vw, 4.85rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    margin: 0 0 14px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .hero-role {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--pine);
+    margin: 0 0 24px;
+  }
+
+  .hero-role__sep {
+    color: var(--bronze);
+  }
+
+  .hero-role__loc {
+    white-space: nowrap;
+  }
+
+  .hero-bio {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 34px;
+  }
+
+  .hero-bio__p {
+    margin: 0;
+    font-size: clamp(1.12rem, 1.45vw, 1.26rem);
+    line-height: 1.62;
+    color: var(--ink-2);
+  }
+
+  .hero-bio__p--lead {
+    font-size: clamp(1.24rem, 1.85vw, 1.52rem);
+    font-weight: 500;
+    line-height: 1.44;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .hero-bio__p :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 34px;
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease,
+      transform 180ms var(--ease-out);
+  }
+
+  .action-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .action-btn--pine {
+    background: var(--pine);
+    color: #ffffff;
+  }
+
+  .action-btn--pine:hover {
+    background: var(--pine-hover);
+  }
+
+  .action-btn--outline {
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+  }
+
+  .action-btn--outline:hover {
+    border-color: var(--pine);
+    color: var(--pine);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .principle h2 {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0 0 6px;
+    color: var(--pine);
+  }
+
+  .principle p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 960px) {
+    .hero__spread {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .identity-col {
+      order: 1;
+      padding-top: 0;
+    }
+
+    .photo-col {
+      order: 2;
+    }
+
+    .photo-frame {
+      display: none;
+    }
+
+    .identity-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .mobile-portrait-thumb {
+      display: block;
+      width: 84px;
+      height: 84px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+
+    .mobile-portrait-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+    }
+
+    .hero-name {
+      font-size: clamp(2.1rem, 8.5vw, 2.8rem);
+      margin-bottom: 4px;
+    }
+
+    .hero-role {
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      margin-bottom: 0;
+    }
+
+    .principles {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-role__sep {
+      display: none;
+    }
+
+    .hero-role__loc {
+      display: block;
+      font-size: 0.92em;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .hero-links {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .action-btn {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+</style>

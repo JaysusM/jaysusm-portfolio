@@ -1,126 +1,184 @@
 ---
-import "@fontsource/roboto/300.css";
-import "@fontsource/roboto/400.css";
-import "@fontsource/roboto/500.css";
+import "@fontsource/bricolage-grotesque/500.css";
+import "@fontsource/bricolage-grotesque/600.css";
+import "@fontsource/bricolage-grotesque/700.css";
+import "@fontsource/bricolage-grotesque/800.css";
+import "@fontsource/source-sans-3/400.css";
+import "@fontsource/source-sans-3/500.css";
+import "@fontsource/source-sans-3/600.css";
+import "@fontsource/chivo-mono/400.css";
+import "@fontsource/chivo-mono/500.css";
 
 interface Props {
   title: string;
+  description: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Astro description" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F6F5F1" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
   <body>
-    <div class="content-container">
-      <slot />
-    </div>
+    <a class="skip-link" href="#main-content">
+      Skip to content
+    </a>
+    <slot />
   </body>
 </html>
+
 <style is:global>
   :root {
-    --background: #eaeaea;
-    --main: #fff;
-    --accent: #000;
-    --accent-light: #c2c2c2;
-    --accent-dark: #8f8f8f;
-    --main-hover: #f0f0f0;
-    --accent-light-hover: #dddddd;
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-subtle: #eeede7;
+    --ink: #151816;
+    --ink-2: #3f4742;
+    --ink-3: #5e6661;
+    --rule: #dedcd4;
+    --rule-strong: #c7c4b8;
+    --pine: #164a3b;
+    --pine-hover: #0f362b;
+    --pine-soft: #e4efe9;
+    --bronze: #7f6236;
+
+    --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+    --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+    --font-mono: "Chivo Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --container-max: 1180px;
+    --gutter: clamp(20px, 4vw, 40px);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .dark {
-    --main: #1a1a1a; /* Dark gray */
-    --accent: #fff;
-    --accent-light: #c2c2c2;
-    --accent-dark: #8f8f8f;
-    --main-hover: #444444;
-    --accent-light-hover: #777777;
-  }
-  body {
-    background: var(--background);
-    margin: 0;
-    font-family: "Roboto", sans-serif;
-  }
-  p,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  a {
-    color: var(--accent);
-  }
-  * {
+
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
-  a:link {
-    color: var(--accent);
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--rule-strong) var(--bg);
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.64;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--pine);
+    color: #ffffff;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
     text-decoration: none;
-  }
-  a:visited {
-    color: var(--accent);
-  }
-  a:hover {
-    color: var(--accent);
-  }
-  .content-container {
-    display: flex;
-    flex-direction: row;
-    max-width: 1750px;
-    min-height: 100dvh;
-    margin: 0 auto;
-    box-shadow: 0 0 19px 9px rgba(0, 0, 0, 0.1);
-    background: var(--main);
-    border-left: 1px solid var(--main);
-    border-right: 1px solid var(--main);
+    text-underline-offset: 4px;
   }
 
-  .dark body {
-    background: var(--main);
+  button {
+    font: inherit;
+    cursor: pointer;
   }
 
-  .dark .content-container {
-    border-left: 1px solid var(--accent-light);
-    border-right: 1px solid var(--accent-light);
-    box-shadow: 0 0 19px 9px rgb(0 0 0 / 65%);
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  h1 {
-    font-size: 2rem;
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--pine);
+    color: #ffffff;
+    font-weight: 600;
   }
 
-  h3 {
-    font-size: 1.25rem;
+  .skip-link:focus {
+    left: 16px;
   }
 
-  h4 {
-    font-size: 1rem;
+  .wrap {
+    width: min(var(--container-max), calc(100% - (var(--gutter) * 2)));
+    margin-inline: auto;
   }
 
-  h5 {
-    font-size: 0.875rem;
+  .section {
+    padding-block: clamp(56px, 7vw, 84px);
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 72px;
   }
 
-  b {
-    font-weight: 400;
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0 0 clamp(24px, 3vw, 36px);
+    color: var(--ink);
   }
 
-  p {
-    font-weight: 300;
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.3;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    color: var(--ink);
   }
 
-  @media (width <= 900px) {
-    .content-container {
-      flex-direction: column;
-      min-width: 100vw;
+  .chip--pine {
+    background: var(--pine-soft);
+    border-color: transparent;
+    color: var(--pine);
+    font-weight: 500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 </style>

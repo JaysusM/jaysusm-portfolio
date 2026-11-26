@@ -1,0 +1,147 @@
+---
+import info from "../information.json";
+---
+
+{
+  info.showProjects && info.projects.length > 0 && (
+    <section id="projects" class="section">
+      <div class="wrap">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="projects-sheet">
+          {info.projects.map((project) => (
+            <article class="project-row">
+              <div class="project-id">
+                <img
+                  src={project.image}
+                  alt={`${project.title} icon`}
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h3>{project.title}</h3>
+                  <p>{project.subtitle}</p>
+                </div>
+              </div>
+              <div>
+                <p class="project-desc" set:html={project.description} />
+                <div class="project-chips">
+                  {project.tech.map((t) => (
+                    <span class="chip">{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div class="project-links">
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noreferrer">
+                    Live ↗
+                  </a>
+                )}
+                <a href={project.sourceCode} target="_blank" rel="noreferrer">
+                  Source ↗
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .projects-sheet {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 235px 1fr auto;
+    gap: 28px;
+    padding: 26px 32px;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+
+  .project-row:last-child {
+    border-bottom: 0;
+  }
+
+  .project-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .project-id img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: var(--bg);
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .project-id h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .project-id p {
+    font-size: 13.5px;
+    color: var(--ink-3);
+    margin: 2px 0 0;
+  }
+
+  .project-desc {
+    margin: 0 0 12px;
+    font-size: 15.5px;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+
+  .project-desc :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .project-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .project-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--pine);
+    white-space: nowrap;
+  }
+
+  .project-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .project-row {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 22px 20px;
+    }
+
+    .project-links {
+      flex-direction: row;
+      gap: 18px;
+    }
+  }
+</style>

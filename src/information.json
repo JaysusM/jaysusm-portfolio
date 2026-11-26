@@ -1,86 +1,270 @@
 {
   "name": "Jesús Martín",
+  "fullName": "Jesús Martín Ruiz",
+  "role": "Lead Full Stack Engineer",
+  "location": "Málaga, Spain",
+  "company": "2IG · Remote (Frankfurt)",
   "email": "jmartinruiz26@gmail.com",
-  "github": "jaysusm",
-  "mainDescription": "I'm a full-stack Software Engineer based in Spain.",
-  "about": "I'm a graduated <b>Software Engineer</b> with over four years of experience. I'm passionate about <b>Full-Stack Development</b>, <b>DevOps</b>, and <b>Cloud Infrastructure</b>. Based in Málaga, Spain, I thrive on creating and maintaining dynamic applications. I love exploring new technologies and am committed to delivering high-quality code.\n\nOn the backend, I specialize in <b>Node.js</b> with <b>Express.js</b> for event-driven applications and have extensive experience with <b>RabbitMQ</b> for event-driven architectures to boost performance.\n\nOn the frontend, I focus on <b>React</b> for dynamic UIs and <b>Next.js</b> for server-side rendering and static sites. I’ve also worked with <b>Angular</b> and prefer <b>Tailwind CSS</b> for fast, responsive designs.\n\nIn DevOps, I can work on tasks such as automating and preparing deployments. I deploy with <b>Kubernetes</b>, manage infrastructure with <b>Terraform</b>, and set up CI/CD processes. I deploy frontend apps with <b>Vercel</b> and manage cloud resources with <b>AWS</b>.",
+  "cvUrl": "/MartinRuiz_Jesus_Curriculum.pdf",
+  "avatar": "/profile.jpg",
+  "showProjects": false,
+  "bio": [
+    "With over seven years of full-stack engineering experience, I make a habit of understanding products deeply and bridging business vision with scalable architecture.",
+    "Currently leading technical delivery and mentoring engineers at <strong>Institutional Investment Group (2IG)</strong>, working remotely with Frankfurt from Málaga.",
+    "Day to day, I build custom <strong>Model Context Protocol (MCP)</strong> AI integrations, distributed full-stack systems, and cloud-native <strong>AWS EKS</strong> infrastructure."
+  ],
+  "principles": [
+    {
+      "title": "End-to-End Ownership",
+      "description": "From React interfaces and Apollo GraphQL APIs down to Terraform, Helm charts, and Kubernetes auto-scalers."
+    },
+    {
+      "title": "AI-Ready Architecture",
+      "description": "Building custom Model Context Protocol (MCP) integrations and execution harnesses connecting internal APIs and enterprise data."
+    },
+    {
+      "title": "Security & Craft First",
+      "description": "Prioritizing technical debt remediation, automated CI/CD, and enterprise secrets governance with HashiCorp Vault and Bitwarden."
+    }
+  ],
   "socials": {
-    "linkedin": "/in/jesusm26",
-    "email": "jmartinruiz26@gmail.com",
-    "github": "JaysusM"
+    "linkedin": "https://www.linkedin.com/in/jaysusm/",
+    "linkedinLabel": "/in/jaysusm",
+    "github": "https://github.com/JaysusM",
+    "githubLabel": "@JaysusM",
+    "email": "jmartinruiz26@gmail.com"
+  },
+  "skills": [
+    {
+      "category": "AI & Technical Strategy",
+      "subline": "MCP · Delivery · Mentoring",
+      "description": "Designing custom Model Context Protocol servers and execution harnesses over internal APIs, scoping engineering delivery with stakeholders, conducting technical interviews, and mentoring teams across the lifecycle.",
+      "primary": [
+        "Model Context Protocol (MCP)",
+        "AI Execution Harnesses"
+      ],
+      "items": [
+        "System Architecture",
+        "Engineering Strategy",
+        "Agile Delivery",
+        "Mentoring"
+      ]
+    },
+    {
+      "category": "Backend & Messaging",
+      "subline": "APIs · Microservices · Polyglot",
+      "description": "High-throughput APIs and monolith-to-microservices migrations in polyglot environments using Node.js, Apollo GraphQL, C#/.NET, Python, DDD & CQRS patterns, and HA RabbitMQ message brokers.",
+      "primary": [
+        "Node.js",
+        "Apollo GraphQL"
+      ],
+      "items": [
+        "TypeScript",
+        "C# / .NET",
+        "Python",
+        "Express.js",
+        "RabbitMQ",
+        "DDD & CQRS",
+        "MongoDB",
+        "MySQL"
+      ]
+    },
+    {
+      "category": "Frontend & Design Systems",
+      "subline": "Web · Libraries · Plug-ins",
+      "description": "Modern React and Next.js interfaces, Astro architectures, Angular applications, reusable component libraries, web image editors, and Adobe Photoshop & InDesign plug-ins.",
+      "primary": [
+        "React",
+        "Next.js"
+      ],
+      "items": [
+        "TypeScript",
+        "Astro",
+        "Angular",
+        "Tailwind CSS",
+        "Component Libraries",
+        "Adobe Plug-ins"
+      ]
+    },
+    {
+      "category": "Cloud, DevOps & Security",
+      "subline": "AWS · Kubernetes · Vault",
+      "description": "Multi-environment AWS EKS provisioning with Terraform and Helm across IAM, SES, SQS, and S3, standardized GitLab CI/CD with auto-scalers, real-time cost and logging observability, and enterprise secrets governance.",
+      "primary": [
+        "AWS EKS",
+        "Terraform"
+      ],
+      "items": [
+        "Kubernetes",
+        "Helm Charts",
+        "Docker",
+        "GitLab CI/CD",
+        "Observability",
+        "HashiCorp Vault",
+        "Bitwarden"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Institutional Investment Group (2IG)",
+      "period": "May 2023 – Present · 3 yrs 7 mos",
+      "location": "Remote · Frankfurt Rhine-Main",
+      "image": "/2ig.jpeg",
+      "roles": [
+        {
+          "title": "Lead Full Stack Engineer",
+          "period": "Dec 2025 – Present",
+          "current": true,
+          "description": "Direct end-to-end technical delivery and engineering strategy, partnering daily with stakeholders to challenge feasibility, scope workloads, lead agile ceremonies, conduct engineering interviews, and mentor engineers. Led AI-ready initiatives building custom <strong>Model Context Protocol (MCP)</strong> integrations and execution harnesses over internal APIs, enforced security-first governance with <strong>HashiCorp Vault</strong> and <strong>Bitwarden</strong>, prioritized tech-debt remediation, and stewarded our cloud-native <strong>AWS</strong> ecosystem.",
+          "tech": [
+            "MCP",
+            "AI Harnesses",
+            "AWS",
+            "HashiCorp Vault",
+            "Bitwarden",
+            "Strategy"
+          ]
+        },
+        {
+          "title": "Senior Full Stack Engineer",
+          "period": "May 2024 – Present",
+          "current": false,
+          "description": "Architected scalable <strong>Node.js</strong> and <strong>Apollo GraphQL</strong> solutions while owning cloud infrastructure end-to-end: provisioned multi-environment <strong>AWS EKS</strong> clusters across IAM, SES, SQS, and S3 using <strong>Terraform</strong> and <strong>Helm</strong>, standardized <strong>GitLab CI/CD</strong> pipelines with Kubernetes auto-scalers, configured HA <strong>RabbitMQ</strong> brokers, and deployed Helm logging, cost, and metrics observability.",
+          "tech": [
+            "Node.js",
+            "Apollo GraphQL",
+            "AWS EKS",
+            "Terraform",
+            "Helm",
+            "RabbitMQ",
+            "GitLab CI/CD"
+          ]
+        },
+        {
+          "title": "Mid Full Stack Engineer",
+          "period": "May 2023 – May 2024",
+          "current": false,
+          "description": "Contributed to migrating a legacy monolithic platform into a high-performance microservices architecture using <strong>C#/.NET</strong>, <strong>Node.js</strong>, and <strong>RabbitMQ</strong>. Engineered responsive <strong>React</strong>, <strong>Next.js</strong>, and <strong>Apollo GraphQL</strong> interfaces, containerized services with <strong>Docker</strong>, and automated releases via <strong>Terraform</strong> and <strong>GitLab CI</strong>.",
+          "tech": [
+            "React",
+            "Next.js",
+            "C# / .NET",
+            "Docker",
+            "Terraform",
+            "GitLab CI"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "FROGED",
+      "period": "Dec 2020 – May 2023 · 2 yrs 6 mos",
+      "location": "Málaga, Spain",
+      "image": "/froged.jpeg",
+      "roles": [
+        {
+          "title": "Full Stack Engineer",
+          "period": "Dec 2020 – May 2023",
+          "current": false,
+          "description": "Transitioned a monolith into an event-driven <strong>CQRS</strong> backend using <strong>Node.js</strong>, <strong>Express.js</strong>, <strong>RabbitMQ</strong>, and <strong>DDD</strong> over <strong>MongoDB</strong> and <strong>MySQL</strong>. Integrated third-party APIs including <strong>WhatsApp</strong>, <strong>Facebook</strong>, and <strong>Slack</strong>, and built <strong>Angular</strong> frontends managing state with Store.",
+          "tech": [
+            "Node.js",
+            "Express.js",
+            "DDD & CQRS",
+            "RabbitMQ",
+            "MongoDB",
+            "MySQL",
+            "Angular"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Saal Digital",
+      "period": "Dec 2019 – Dec 2020 · 1 yr 1 mo",
+      "location": "Germany · Remote",
+      "image": "/saal.jpeg",
+      "roles": [
+        {
+          "title": "Frontend Engineer",
+          "period": "Dec 2019 – Dec 2020",
+          "current": false,
+          "description": "Built <strong>React</strong> applications powering a virtual store, custom web image editors, and production plug-ins for <strong>Adobe Photoshop</strong> and <strong>InDesign</strong>. Authored a reusable component library and managed software deployment.",
+          "tech": [
+            "React",
+            "Component Library",
+            "Adobe Photoshop & InDesign Plug-ins"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "RealCore Spain SL",
+      "period": "Jul 2019 – Sep 2019 · 3 mos",
+      "location": "Málaga, Spain",
+      "image": "/realcore.jpeg",
+      "roles": [
+        {
+          "title": "Web Developer Intern",
+          "period": "Jul 2019 – Sep 2019",
+          "current": false,
+          "description": "Developed cross-platform frontends using <strong>Angular</strong> and <strong>Ionic</strong>, and implemented backend features with <strong>Node.js</strong> and <strong>MongoDB</strong>.",
+          "tech": [
+            "Angular",
+            "Ionic",
+            "Node.js",
+            "MongoDB"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": {
+    "institution": "University of Málaga (UMA)",
+    "degree": "Software Engineering",
+    "location": "Málaga, Spain",
+    "period": "2016 – 2020"
   },
   "projects": [
     {
-      "title": "Triplan AI",
-      "subtitle": "AI Trip planner assistant",
-      "image": "/tripplan-ai.svg",
-      "description": "This project is a web application that provides suggestions for places and activities in various cities. It consists of a <b>Flask-based API</b> and a <b>React frontend</b>. The API leverages the <b>Llama model</b> for generating responses. The main goal is to create a schedule of places to visit in a given city and to serve as a learning experience for working with <b>Large Language Models (LLMs)</b> and <b>AI</b>.",
-      "techIcons": ["AI", "Flask", "React"],
-      "sourceCode": "https://github.com/JaysusM/triplan-ai"
-    },
-    {
-      "title": "Portfolio",
-      "subtitle": "Personal portfolio website",
-      "image": "/jaybook_portfolio.png",
-      "description": "This is my personal portfolio website, built with the <b>Astro</b> framework. It showcases my work, skills, and experience. The site is fully responsive, optimized for performance, and deployed on <b>Vercel</b>. It also uses some <b>Astro Islands</b> for the carousel using <b>React</b> so some components can run on the client's side.",
-      "techIcons": ["Astro", "React"],
-      "sourceCode": "https://github.com/JaysusM/jaysusm-portfolio"
+      "title": "Vid.io",
+      "subtitle": "Screen capture and clip sharing",
+      "image": "/vid_io.png",
+      "description": "Web application for capturing, transcoding, and sharing screen recordings. Built with <strong>Next.js</strong>, <strong>Shadcn UI</strong>, <strong>Auth0</strong>, <strong>Amazon S3</strong>, and <strong>FFmpeg</strong>.",
+      "tech": [
+        "React",
+        "Next.js",
+        "AWS",
+        "Tailwind",
+        "MongoDB",
+        "Auth0"
+      ],
+      "sourceCode": "https://github.com/JaysusM/vid.io",
+      "demo": "https://vid-io.vercel.app/"
     },
     {
       "title": "NBA Go",
       "subtitle": "Livescoreboard mobile app",
       "image": "/nba_go.png",
-      "description": "NBA Go is a fan-made mobile app for real-time NBA scores, game schedules, player stats, and conference standings. It includes a player search feature with filters and career stats. Built with <b>Flutter</b>, it uses the <b>BLoC pattern</b> for state management, the <b>NBA API</b> for data, and <b>SQLite</b> to cache player data.",
-      "techIcons": ["Flutter", "Dart", "SQLite"],
+      "description": "Mobile app for real-time NBA scores, game schedules, player stats, and standings built with <strong>Flutter</strong>, <strong>BLoC</strong>, and <strong>SQLite</strong> caching.",
+      "tech": [
+        "Flutter",
+        "Dart",
+        "SQLite"
+      ],
       "sourceCode": "https://github.com/JaysusM/NBA-Go"
     },
     {
-      "title": "Vid.io",
-      "image": "/vid_io.png",
-      "subtitle": "App for screen capture and clip sharing.",
-      "description": "VID.io is a webapp that enables users to capture and share screen recordings. It allows users to record their screen, store clips, and share them easily with others. The app is built with <b>Shadcn components</b> for a modern user interface, and uses <b>Auth0</b> for secure user authentication. Video clips are stored in <b>Amazon S3</b>, and the app uses <b>FFmpeg</b> for transcoding, ensuring that clips are in a shareable format.",
-      "techIcons": ["React", "AWS", "Tailwind", "Next", "MongoDB", "Auth0"],
-      "sourceCode": "https://github.com/JaysusM/vid.io",
-      "demo": "https://vid-io.vercel.app/"
-    }
-  ],
-  "jobs": [
-    {
-      "title": "Senior/Mid Software Engineer",
-      "company": "2IG | May 2023 - Present",
-      "description": "Developed backend solutions with <b>Node.js</b> and <b>GraphQL</b>, created microservices with <b>C#</b> and <b>RabbitMQ</b>, contributed to the frontend using <b>React</b>, implemented testing for software quality and integrated external APIs, deployed applications with <b>Docker</b>, managed CI/CD pipelines in <b>GitLab</b>, and utilized <b>Terraform</b> for infrastructure automation.",
-      "image": "2ig.jpeg",
-      "techIcons": [
-        "Node",
-        "GraphQL",
-        "React",
-        "Docker",
-        "GitLab",
-        "Terraform",
-        "C#",
-        "RabbitMQ"
-      ]
-    },
-    {
-      "title": "Software Engineer",
-      "company": "FROGED | Dec 2020 - May 2023",
-      "description": "Developed backend solutions with <b>Node.js</b> and <b>Express.js</b> using <b>DDD</b> and <b>CQRS</b> patterns, implemented <b>MongoDB</b> for data storage, contributed to the frontend using <b>React</b> and <b>Redux</b> for state management, collaborated with teams to ensure project deadlines were met. Integrated <b>Google API</b> for calendars, and <b>WhatsApp</b>, <b>Twitter</b>, and <b>Facebook</b> APIs for communication.",
-      "image": "froged.jpeg",
-      "techIcons": ["Node", "Angular", "Express", "MongoDB", "WhatsApp"]
-    },
-    {
-      "title": "Software Engineer",
-      "company": "Saal Digital | Dec 2019 - Dec 2020",
-      "description": "Created web applications using <b>Angular</b> for dynamic user interfaces, developed RESTful APIs with <b>Node.js</b>, managed deployments with <b>AWS</b>, and set up CI/CD pipelines using <b>GitLab</b>. Used <b>Tailwind CSS</b> and <b>Webpack</b> to build the frontend and <b>Redux</b> to manage the application state. Integrated external services to enhance application functionality.",
-      "image": "saal.jpeg",
-      "techIcons": ["React", "Redux", "Tailwind", "AWS", "Webpack", "GitLab"]
-    },
-    {
-      "title": "Web Dev Intern",
-      "company": "RealCore Spain | Jul 2019 - Sep 2019",
-      "description": "Assisted in developing web and mobile applications using <b>Angular</b> with <b>Ionic</b> and <b>Node.js</b>, supported backend development with <b>Express.js</b> and <b>MongoDB</b>, collaborated with the team to deliver features on time.",
-      "image": "realcore.jpeg",
-      "techIcons": ["Angular", "Node", "Express", "MongoDB", "Ionic"]
+      "title": "Portfolio",
+      "subtitle": "Personal portfolio website",
+      "image": "/jaybook_portfolio.png",
+      "description": "Personal portfolio website built with <strong>Astro</strong>, self-hosted typography, and zero client framework overhead.",
+      "tech": [
+        "Astro",
+        "TypeScript"
+      ],
+      "sourceCode": "https://github.com/JaysusM/jaysusm-portfolio"
     }
   ]
 }
